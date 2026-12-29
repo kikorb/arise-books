@@ -2,6 +2,8 @@
 
 Libros de dominio público que la app **Arise** ofrece para descargar desde la Biblioteca. La idea es que quepan muchos sin agrandar el APK: la app lee `manifest.json` y baja el archivo que elijas.
 
+El criterio es **lectura espiritual**: Evangelios, vida de Cristo, santos y clásicos de la vida interior. Las novelas y la literatura general no van aquí (para eso está importar tu propio ePub).
+
 ## Cómo funciona
 
 - `manifest.json` es el catálogo. Cada entrada describe un libro con `id`, `titulo`, `autor`, `idioma`, `archivo`, `formato`, `descripcion` y `fuente`.

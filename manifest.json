@@ -63,24 +63,14 @@
       "fuente": "https://www.gutenberg.org/ebooks/63359"
     },
     {
-      "id": "conde-lucanor",
-      "titulo": "El conde Lucanor",
-      "autor": "Juan Manuel",
+      "id": "perfecta-casada",
+      "titulo": "La perfecta casada",
+      "autor": "Luis de León",
       "idioma": "es",
-      "archivo": "books/conde-lucanor.epub",
+      "archivo": "books/perfecta-casada.epub",
       "formato": "epub",
-      "descripcion": "Colección de ejemplos y enseñanzas del siglo XIV.",
-      "fuente": "https://www.gutenberg.org/ebooks/65738"
-    },
-    {
-      "id": "don-quijote",
-      "titulo": "Don Quijote de la Mancha",
-      "autor": "Miguel de Cervantes Saavedra",
-      "idioma": "es",
-      "archivo": "books/don-quijote.epub",
-      "formato": "epub",
-      "descripcion": "Clásico de la literatura en español, en edición de dominio público.",
-      "fuente": "https://www.gutenberg.org/ebooks/2000"
+      "descripcion": "Comentario espiritual al Proverbios de la mujer fuerte, en castellano del siglo XVI.",
+      "fuente": "https://www.gutenberg.org/ebooks/61573"
     }
   ]
 }
