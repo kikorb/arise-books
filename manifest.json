@@ -71,6 +71,76 @@
       "formato": "epub",
       "descripcion": "Comentario espiritual al Proverbios de la mujer fuerte, en castellano del siglo XVI.",
       "fuente": "https://www.gutenberg.org/ebooks/61573"
+    },
+    {
+      "id": "vida-santa-teresa",
+      "titulo": "Vida",
+      "autor": "Santa Teresa de Jesús",
+      "idioma": "es",
+      "archivo": "books/vida-santa-teresa.epub",
+      "formato": "epub",
+      "descripcion": "La autobiografía de Santa Teresa: su vida, pruebas y consolaciones, contada por ella misma.",
+      "fuente": "https://es.wikisource.org/wiki/Su_vida_(Santa_Teresa_de_Jesús)"
+    },
+    {
+      "id": "poesias-juan-de-la-cruz",
+      "titulo": "Poesía mística",
+      "autor": "San Juan de la Cruz",
+      "idioma": "es",
+      "archivo": "books/poesias-juan-de-la-cruz.epub",
+      "formato": "epub",
+      "descripcion": "Noche oscura, Cántico espiritual y Llama de amor viva.",
+      "fuente": "https://es.wikisource.org/wiki/Noche_oscura"
+    },
+    {
+      "id": "combate-espiritual",
+      "titulo": "Combate espiritual",
+      "autor": "Lorenzo Scupoli",
+      "idioma": "es",
+      "archivo": "books/combate-espiritual.epub",
+      "formato": "epub",
+      "descripcion": "Tratado ascético sobre la vida interior y el combate contra las pasiones.",
+      "fuente": "https://archive.org/details/elcombateespiritualpadrelorenzoscupolitraduccionmodernaperovalida"
+    },
+    {
+      "id": "introduccion-vida-devota",
+      "titulo": "Introducción a la vida devota",
+      "autor": "San Francisco de Sales",
+      "idioma": "es",
+      "archivo": "books/introduccion-vida-devota.epub",
+      "formato": "epub",
+      "descripcion": "Clásico de la vida interior: medios de oración, misa y comunión devota (edición de 1793).",
+      "fuente": "https://archive.org/details/introduccion-a-la-vida-devota-ano-1793"
+    },
+    {
+      "id": "camino-de-perfeccion",
+      "titulo": "Camino de perfección",
+      "autor": "Santa Teresa de Jesús",
+      "idioma": "es",
+      "archivo": "books/camino-de-perfeccion.epub",
+      "formato": "epub",
+      "descripcion": "El tratado de la perfección cristiana que Santa Teresa escribió para su monasterio (redacción de Valladolid).",
+      "fuente": "https://archive.org/details/BMC3ObrasDeSantaTeresaDeJessTomoIIICaminoDePerfecciin"
+    },
+    {
+      "id": "subida-del-monte-carmelo",
+      "titulo": "Subida del monte Carmelo",
+      "autor": "San Juan de la Cruz",
+      "idioma": "es",
+      "archivo": "books/subida-del-monte-carmelo.epub",
+      "formato": "epub",
+      "descripcion": "Poema y tratado místico sobre el camino de la noche oscura hasta la unión con Dios.",
+      "fuente": "https://archive.org/details/subida-del-monte-carmelo"
+    },
+    {
+      "id": "ejercicios-espirituales",
+      "titulo": "Ejercicios espirituales",
+      "autor": "San Ignacio de Loyola",
+      "idioma": "es",
+      "archivo": "books/ejercicios-espirituales.epub",
+      "formato": "epub",
+      "descripcion": "El método de los ejercicios espirituales, en la edición castellana del siglo XVI.",
+      "fuente": "https://archive.org/details/ignaciodeloyolaejerciciosespiritualesremoved"
     }
   ]
 }

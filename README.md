@@ -16,4 +16,18 @@ El criterio es **lectura espiritual**: Evangelios, vida de Cristo, santos y clá
 2. Añade la entrada a `manifest.json`, respetando el `id` (sin espacios) y la ruta en `archivo`.
 3. Commit, push. La app lo ve la próxima vez que abras el catálogo.
 
+## Generar ePubs
+
+Los libros generados viven en `tools/`: `build.py` trae el texto de archive.org o
+Wikisource, lo limpia (marcas de OCR, notas al pie, encabezados repetidos) y lo
+parte en capítulos; `mkbook.py` empaqueta el ePub. Para construir o reconstruir:
+
+```sh
+ARISE_CACHE=/tmp python3 tools/build.py build            # todos los libros
+ARISE_CACHE=/tmp python3 tools/build.py build <slug>     # solo alguno
+```
+
+`ARISE_CACHE` guarda los textos crudos en disco (no hay que volver a descargarlos).
+El resultado queda en `build/` (no se versiona); de ahí se copia a `books/`.
+
 Los libros del proyecto (Confesiones, La imitación de Cristo, Historia de un alma y la Biblia) van bundled dentro del APK; este repo es solo para lo que se descarga.
