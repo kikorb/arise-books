@@ -545,6 +545,49 @@ def introduccion_vida_devota():
     return _body_chapters(raw)
 
 
+CAUSSADE_ID = "33528733-caussade-jean-pierre-abandono-en-providencia"
+CAUSSADE_CAP = re.compile(r"(?m)^[ \t]*Cap[íi]tulo\b[^\n]*")
+CAUSSADE_TOC = re.compile(r"^(?:(\d{1,2})\s*\.)?\s*\.?\s+(.+)$")
+
+
+def _caussade_toc(front):
+    entries = []
+    for line in front.split("\n"):
+        line = line.strip()
+        match = CAUSSADE_TOC.match(line)
+        if match and (line.startswith(".") or line[0].isdigit()):
+            entries.append(match.group(2).strip())
+        elif entries and line:
+            entries[-1] += " " + line
+    return [re.sub(r"\s*\.\s*$", "", entry) for entry in entries]
+
+
+def caussade_abandono():
+    raw = _cached(CAUSSADE_ID)
+    matches = list(CAUSSADE_CAP.finditer(raw))
+    toc = _caussade_toc(raw[:matches[0].start()] if matches else raw)
+    chapters = []
+    for index, match in enumerate(matches):
+        stop = matches[index + 1].start() if index + 1 < len(matches) else len(raw)
+        paragraphs = _ocr_paragraphs(raw[match.end():stop])
+        if not paragraphs:
+            continue
+        head, body = paragraphs[0], paragraphs[1:]
+        title = head
+        for entry in toc:
+            if head.lower().startswith(entry.lower()):
+                title = entry
+                rest = head[len(entry):].strip()
+                if rest:
+                    body = [rest] + body
+                break
+        label = "Capítulo %s" % _roman(index + 1)
+        if title:
+            label += " · " + _truncate(title, 90)
+        chapters.append((label, body))
+    return chapters
+
+
 BOOKS = [
     ("vida-santa-teresa", "Vida", "Santa Teresa de Jesús", vida_santa_teresa),
     ("poesias-juan-de-la-cruz", "Poesía mística", "San Juan de la Cruz", poesias_juan_de_la_cruz),
@@ -557,6 +600,8 @@ BOOKS = [
      subida_monte_carmelo),
     ("ejercicios-espirituales", "Ejercicios espirituales", "San Ignacio de Loyola",
      ejercicios_espirituales),
+    ("abandono-divina-providencia", "El abandono en la Divina Providencia",
+     "Jean Pierre de Caussade", caussade_abandono),
 ]
 
 

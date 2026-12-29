@@ -1,6 +1,6 @@
 {
   "nombre": "Arise · Libros",
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-30",
   "libros": [
     {
       "id": "buena-nueva-mateo",
@@ -141,6 +141,26 @@
       "formato": "epub",
       "descripcion": "El método de los ejercicios espirituales, en la edición castellana del siglo XVI.",
       "fuente": "https://archive.org/details/ignaciodeloyolaejerciciosespiritualesremoved"
+    },
+    {
+      "id": "castillo-interior",
+      "titulo": "Castillo interior",
+      "autor": "Santa Teresa de Jesús",
+      "idioma": "es",
+      "archivo": "books/castillo-interior.epub",
+      "formato": "epub",
+      "descripcion": "Las moradas del alma: siete grados de vida interior hasta la unión con Dios, contados por santa Teresa.",
+      "fuente": "https://www.amazon.com/dp/B017SYGDE2"
+    },
+    {
+      "id": "abandono-divina-providencia",
+      "titulo": "El abandono en la Divina Providencia",
+      "autor": "Jean Pierre de Caussade",
+      "idioma": "es",
+      "archivo": "books/abandono-divina-providencia.epub",
+      "formato": "epub",
+      "descripcion": "Tratado de la vida interior: abandono confiado a la Providencia en el momento presente, recopilado de sus cartas de dirección espiritual.",
+      "fuente": "https://archive.org/details/33528733-caussade-jean-pierre-abandono-en-providencia"
     }
   ]
 }
