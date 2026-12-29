@@ -1,0 +1,86 @@
+{
+  "nombre": "Arise · Libros",
+  "actualizado": "2026-12-29",
+  "libros": [
+    {
+      "id": "buena-nueva-mateo",
+      "titulo": "Buena Nueva según San Mateo",
+      "autor": "",
+      "idioma": "es",
+      "archivo": "books/buena-nueva-mateo.epub",
+      "formato": "epub",
+      "descripcion": "Evangelio de Mateo en traducción de dominio público.",
+      "fuente": "https://www.gutenberg.org/ebooks/12500"
+    },
+    {
+      "id": "buena-nueva-marcos",
+      "titulo": "Buena Nueva según San Marcos",
+      "autor": "",
+      "idioma": "es",
+      "archivo": "books/buena-nueva-marcos.epub",
+      "formato": "epub",
+      "descripcion": "Evangelio de Marcos en traducción de dominio público.",
+      "fuente": "https://www.gutenberg.org/ebooks/12501"
+    },
+    {
+      "id": "buena-nueva-lucas",
+      "titulo": "Buena Nueva según San Lucas",
+      "autor": "",
+      "idioma": "es",
+      "archivo": "books/buena-nueva-lucas.epub",
+      "formato": "epub",
+      "descripcion": "Evangelio de Lucas en traducción de dominio público.",
+      "fuente": "https://www.gutenberg.org/ebooks/12502"
+    },
+    {
+      "id": "buena-nueva-juan",
+      "titulo": "Buena Nueva según San Juan",
+      "autor": "",
+      "idioma": "es",
+      "archivo": "books/buena-nueva-juan.epub",
+      "formato": "epub",
+      "descripcion": "Evangelio de Juan en traducción de dominio público.",
+      "fuente": "https://www.gutenberg.org/ebooks/12503"
+    },
+    {
+      "id": "vida-de-jesus",
+      "titulo": "Vida de Jesús",
+      "autor": "Ernest Renan",
+      "idioma": "es",
+      "archivo": "books/vida-de-jesus.epub",
+      "formato": "epub",
+      "descripcion": "Retrato de la vida de Cristo, clásico del siglo XIX.",
+      "fuente": "https://www.gutenberg.org/ebooks/65165"
+    },
+    {
+      "id": "san-ignacio-de-loyola",
+      "titulo": "San Ignacio de Loyola",
+      "autor": "Benjamín Marcos",
+      "idioma": "es",
+      "archivo": "books/san-ignacio-de-loyola.epub",
+      "formato": "epub",
+      "descripcion": "Biografía del fundador de los jesuitas.",
+      "fuente": "https://www.gutenberg.org/ebooks/63359"
+    },
+    {
+      "id": "conde-lucanor",
+      "titulo": "El conde Lucanor",
+      "autor": "Juan Manuel",
+      "idioma": "es",
+      "archivo": "books/conde-lucanor.epub",
+      "formato": "epub",
+      "descripcion": "Colección de ejemplos y enseñanzas del siglo XIV.",
+      "fuente": "https://www.gutenberg.org/ebooks/65738"
+    },
+    {
+      "id": "don-quijote",
+      "titulo": "Don Quijote de la Mancha",
+      "autor": "Miguel de Cervantes Saavedra",
+      "idioma": "es",
+      "archivo": "books/don-quijote.epub",
+      "formato": "epub",
+      "descripcion": "Clásico de la literatura en español, en edición de dominio público.",
+      "fuente": "https://www.gutenberg.org/ebooks/2000"
+    }
+  ]
+}
