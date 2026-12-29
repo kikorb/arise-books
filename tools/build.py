@@ -588,6 +588,84 @@ def caussade_abandono():
     return chapters
 
 
+MONTFORT_ID = "tratado-de-la-verdadera-devocion-a-la-santisima-virgen_202606"
+MONTFORT_PARTE = re.compile(r"(?m)^[ \t]*(PRIMERA|SEGUNDA|TERCERA)[ \t]+PARTE[ \t]*$")
+MONTFORT_CAP = re.compile(r"(?m)^[ \t]*CAP[IÍ]TULO[ \t.]+[A-Za-z0-9]+")
+MONTFORT_ART_RAW = re.compile(r"(?m)^([ \t]*)ART[IÍ]CULO[ \t.]+[A-Za-z0-9]+[ \t]*")
+MONTFORT_ART1 = re.compile(r"^Artículo I\b")
+MONTFORT_PREF = re.compile(r"(?m)^[ \t]*PREFACIO DEL PADRE FABER[ \t]*$")
+MONTFORT_PARTE_NOMBRE = {"PRIMERA": "Primera Parte", "SEGUNDA": "Segunda Parte",
+                         "TERCERA": "Tercera Parte"}
+MONTFORT_FIX = {"devocion": "devoción", "Devocion": "Devoción",
+                "Vizgen": "Virgen", "Santisima": "Santísima", "santisima": "santísima"}
+
+
+def _montfort_title(text):
+    text = text.strip().strip(".·").strip()
+    for wrong, right in MONTFORT_FIX.items():
+        text = text.replace(wrong, right)
+    return text
+
+
+def _montfort_is_orphan(text):
+    if len(text) > 90 or len(text.split()) < 2:
+        return False
+    if text[0].isdigit() or text.isupper():
+        return False
+    return True
+
+
+def _montfort_mark(text):
+    """Reescribe los rótulos 'ARTICULO <ocr>' como 'Artículo <romano>' consecutivos.
+
+    El numeral romano evita el dígito y así el rótulo sobrevive al filtro de
+    mobiliario de _ocr_paragraphs (que descarta líneas cortas con número).
+    """
+    counter = iter(range(1, 1000))
+    def replace(match):
+        return "%sArtículo %s" % (match.group(1), _roman(next(counter)))
+    return MONTFORT_ART_RAW.sub(replace, text)
+
+
+def montfort_verdadera_devocion():
+    raw = _cached(MONTFORT_ID)
+    partes = list(MONTFORT_PARTE.finditer(raw))
+    caps = [m for m in MONTFORT_CAP.finditer(raw)
+            if partes and m.start() >= partes[0].start()]
+    chapters = []
+    counts = {}
+    prefacio = MONTFORT_PREF.search(raw)
+    if prefacio and partes:
+        body = _ocr_paragraphs(raw[prefacio.end():partes[0].start()])
+        if body:
+            chapters.append(("Prefacio del P. Faber", body))
+    for index, match in enumerate(caps):
+        stop = caps[index + 1].start() if index + 1 < len(caps) else len(raw)
+        paragraphs = _ocr_paragraphs(_montfort_mark(raw[match.end():stop]))
+        if not paragraphs:
+            continue
+        parte = ""
+        for candidate in partes:
+            if candidate.start() < match.start():
+                parte = MONTFORT_PARTE_NOMBRE[candidate.group(1)]
+        parts = [(_montfort_title(paragraphs[0]), paragraphs[1:])]
+        body = parts[0][1]
+        for position in range(len(body)):
+            if (position + 1 < len(body) and MONTFORT_ART1.match(body[position + 1])
+                    and _montfort_is_orphan(body[position])):
+                parts = [(parts[0][0], body[:position]),
+                         (_montfort_title(body[position]), body[position + 1:])]
+                break
+        for title, chapter_body in parts:
+            counts[parte] = counts.get(parte, 0) + 1
+            label = "%s · Capítulo %s" % (parte, _roman(counts[parte])) if parte \
+                else "Capítulo %s" % _roman(counts[parte])
+            if title:
+                label += " · " + _truncate(title, 90)
+            chapters.append((label, chapter_body))
+    return chapters
+
+
 BOOKS = [
     ("vida-santa-teresa", "Vida", "Santa Teresa de Jesús", vida_santa_teresa),
     ("poesias-juan-de-la-cruz", "Poesía mística", "San Juan de la Cruz", poesias_juan_de_la_cruz),
@@ -602,6 +680,8 @@ BOOKS = [
      ejercicios_espirituales),
     ("abandono-divina-providencia", "El abandono en la Divina Providencia",
      "Jean Pierre de Caussade", caussade_abandono),
+    ("montfort-verdadera-devocion", "Tratado de la verdadera devoción",
+     "San Luis María Grignion de Montfort", montfort_verdadera_devocion),
 ]
 
 

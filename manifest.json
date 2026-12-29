@@ -161,6 +161,16 @@
       "formato": "epub",
       "descripcion": "Tratado de la vida interior: abandono confiado a la Providencia en el momento presente, recopilado de sus cartas de dirección espiritual.",
       "fuente": "https://archive.org/details/33528733-caussade-jean-pierre-abandono-en-providencia"
+    },
+    {
+      "id": "montfort-verdadera-devocion",
+      "titulo": "Tratado de la verdadera devoción",
+      "autor": "San Luis María Grignion de Montfort",
+      "idioma": "es",
+      "archivo": "books/montfort-verdadera-devocion.epub",
+      "formato": "epub",
+      "descripcion": "Clásico mariano: la consagración total a Jesucristo por María, camino de la sabiduría eterna.",
+      "fuente": "https://archive.org/details/tratado-de-la-verdadera-devocion-a-la-santisima-virgen_202606"
     }
   ]
 }
